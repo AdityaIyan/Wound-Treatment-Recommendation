@@ -1,0 +1,293 @@
+[
+  {
+    "id": "bruise_size_small_medium",
+    "scope": "Bruises",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Bruises",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm", "3–5 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Istirahatkan bagian tubuh yang memar.",
+        "Batasi aktivitas yang melibatkan area tersebut selama 24–48 jam pertama.",
+        "Gunakan kompres dingin 15–20 menit setiap 1–2 jam pada 48 jam pertama."
+      ],
+      "otc": [
+        "Gunakan gel atau salep heparin atau analgesik topikal bila diperlukan.",
+        "Bila nyeri, konsumsi parasetamol sesuai dosis pada kemasan."
+      ],
+      "warnings": [
+        "Jangan pijat area memar karena dapat memperparah kerusakan pembuluh darah.",
+        "Hindari kompres panas pada 48 jam pertama.",
+        "Jangan menempelkan es langsung ke kulit."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_size_large",
+    "scope": "Bruises",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Bruises",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Memar yang sangat besar (>5 cm) dapat mengindikasikan cedera jaringan yang lebih dalam.",
+        "Disarankan untuk konsultasi ke tenaga medis dalam 24 jam."
+      ],
+      "otc": [
+        "Parasetamol bila diperlukan."
+      ],
+      "warnings": [
+        "Segera ke fasilitas kesehatan jika memar terus membesar atau nyeri semakin berat."
+      ]
+    }
+  },
+  {
+    "id": "bruise_duration_acute",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Gunakan kompres dingin secara berkala pada fase awal.",
+        "Istirahatkan area memar untuk mengurangi peradangan."
+      ],
+      "warnings": [
+        "Jika nyeri atau memar semakin memburuk dalam beberapa hari, konsultasikan ke tenaga medis."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_duration_subacute",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": ["4–7 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Mulai gunakan kompres hangat untuk membantu penyerapan memar.",
+        "Lakukan gerakan ringan untuk membantu sirkulasi darah."
+      ],
+      "warnings": [
+        "Jika memar tidak membaik setelah satu minggu, lakukan pemeriksaan ke tenaga medis."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_duration_chronic",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": [">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Memar yang bertahan lebih dari satu minggu perlu evaluasi lebih lanjut.",
+        "Konsultasikan ke tenaga medis untuk memastikan tidak ada masalah pembekuan darah."
+      ],
+      "warnings": [
+        "Jika disertai gejala berat seperti nyeri hebat atau pembengkakan luas, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_none",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_not_any": [
+        "Nyeri hebat",
+        "Bengkak atau kemerahan menyebar",
+        "Perdarahan aktif",
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya gejala berat menunjukkan memar kemungkinan tidak berkomplikasi.",
+        "Lanjutkan perawatan mandiri seperti kompres dingin, istirahat, dan hindari benturan ulang."
+      ],
+      "warnings": [
+        "Pantau kondisi; jika muncul gejala berat, segera periksakan diri."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_spreading_redness",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": ["Bengkak atau kemerahan menyebar"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Bengkak atau kemerahan menyebar dapat menandakan peradangan yang perlu diawasi.",
+        "Disarankan pemeriksaan tenaga medis dalam 24 jam."
+      ],
+      "warnings": [
+        "Jika kemerahan menyebar cepat atau muncul demam, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_severe_pain",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": ["Nyeri hebat"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Nyeri hebat dapat menandakan cedera jaringan dalam.",
+        "Konsultasikan kondisi ini dalam 24 jam."
+      ],
+      "otc": [
+        "Parasetamol dapat membantu meredakan nyeri."
+      ],
+      "warnings": [
+        "Segera ke IGD bila disertai mati rasa atau sulit menggerakkan anggota tubuh."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_infection_or_bleeding",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Perdarahan aktif",
+        "Demam"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala seperti nanah, bau tidak sedap, perdarahan aktif, atau demam perlu penilaian medis segera.",
+        "Periksakan diri ke fasilitas kesehatan untuk evaluasi lebih lanjut."
+      ],
+      "warnings": [
+        "Jika disertai demam tinggi atau menggigil, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_none",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Hipertensi",
+        "Gangguan pembekuan darah",
+        "Alergi obat",
+        "Penyakit kulit",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya penyakit penyerta berisiko membuat memar lebih cenderung ringan."
+      ],
+      "warnings": [
+        "Jika kamu sering memar tanpa sebab jelas, pertimbangkan pemeriksaan kesehatan."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_bleeding_disorder",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_any": ["Gangguan pembekuan darah"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Adanya gangguan pembekuan darah meningkatkan risiko perdarahan lanjutan.",
+        "Periksa ke tenaga medis dalam 24 jam."
+      ],
+      "warnings": [
+        "Jika memar meluas cepat, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_diabetes_or_immunocompromised",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_any": ["Diabetes", "Gangguan imun"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Diabetes atau gangguan imun dapat memperlambat penyembuhan.",
+        "Pertimbangkan pemeriksaan medis terutama jika memar tidak membaik."
+      ],
+      "warnings": [
+        "Waspadai tanda infeksi seperti nanah, bau, atau demam."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_overall_general_uncomplicated",
+    "scope": "Bruises",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Bruises"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Secara umum memar ringan dapat dirawat mandiri dengan kompres dingin, istirahat, dan proteksi dari benturan.",
+        "Kompres hangat boleh digunakan setelah pembengkakan berkurang."
+      ],
+      "warnings": [
+        "Jika memar muncul tiba-tiba tanpa sebab jelas atau sering berulang, lakukan pemeriksaan medis."
+      ],
+      "otc": [
+        "Parasetamol bila diperlukan untuk mengurangi nyeri."
+      ]
+    }
+  }
+]

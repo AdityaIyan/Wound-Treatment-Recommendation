@@ -1,0 +1,82 @@
+[
+  {
+    "id": "confirm_help",
+    "order": 1,
+    "text": "Apakah kamu ingin saya bantu memberikan rekomendasi perawatan luka berdasarkan hasil prediksi ini?",
+    "type": "single_choice",
+    "options": ["Ya", "Tidak"],
+    "required": true,
+    "next_if_yes": "form_intro",
+    "next_if_no": "end"
+  },
+  {
+    "id": "form_intro",
+    "order": 2,
+    "text": "Baik, silakan isi beberapa informasi mengenai kondisi lukamu.",
+    "type": "info",
+    "next": "riwayat_penyakit"
+  },
+  {
+    "id": "riwayat_penyakit",
+    "order": 3,
+    "text": "Apakah kamu memiliki salah satu dari kondisi berikut? (boleh pilih lebih dari satu)",
+    "type": "multi_choice",
+    "options": [
+      "Diabetes",
+      "Hipertensi",
+      "Gangguan pembekuan darah",
+      "Alergi obat",
+      "Penyakit kulit",
+      "Gangguan imun",
+      "Tidak ada",
+      "Lainnya"
+    ],
+    "required": true,
+    "next": "ukuran_luka"
+  },
+  {
+    "id": "ukuran_luka",
+    "order": 4,
+    "text": "Kira-kira berapa ukuran luka kamu?",
+    "type": "single_choice",
+    "options": ["<1 cm", "1–2 cm", "3–5 cm", ">5 cm"],
+    "required": true,
+    "next": "gejala_tambahan"
+  },
+  {
+    "id": "gejala_tambahan",
+    "order": 5,
+    "text": "Apakah ada gejala tambahan yang kamu rasakan? (bisa lebih dari satu)",
+    "type": "multi_choice_with_other",
+    "options": [
+      "Nyeri hebat",
+      "Nanah",
+      "Bau tidak sedap",
+      "Demam",
+      "Bengkak atau kemerahan menyebar",
+      "Perdarahan aktif"
+    ],
+    "other_placeholder": "Tulis gejala lain (opsional)",
+    "required": false,
+    "next": "durasi"
+  },
+  {
+    "id": "durasi",
+    "order": 6,
+    "text": "Sudah berapa lama luka ini kamu alami?",
+    "type": "single_choice",
+    "options": ["<1 hari", "1–3 hari", "4–7 hari", ">1 minggu"],
+    "required": true,
+    "next": "confirm_info"
+  },
+  {
+    "id": "confirm_info",
+    "order": 7,
+    "text": "Terima kasih! Berikut data yang saya catat:\n- Jenis luka: {predicted_label}\n- Riwayat penyakit: {riwayat_penyakit}\n- Ukuran luka: {ukuran_luka}\n- Gejala tambahan: {gejala_tambahan}\n- Durasi: {durasi}\n\nApakah data ini sudah sesuai dengan kondisi kamu?",
+    "type": "single_choice",
+    "options": ["Ya, sudah benar", "Belum, ubah data"],
+    "required": true,
+    "next_if_yes": "generate_recommendation",
+    "next_if_no": "riwayat_penyakit"
+  }
+]
